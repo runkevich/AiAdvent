@@ -35,6 +35,8 @@
   <script src="/day16/day16.js?v=day16-1" defer></script>
   <link rel="stylesheet" href="/day17/day17.css?v=day17-1">
   <script src="/day17/day17.js?v=day17-1" defer></script>
+  <link rel="stylesheet" href="/day18/day18.css?v=day18-1">
+  <script src="/day18/day18.js?v=day18-1" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -658,6 +660,16 @@
       <section id="day17-tools-panel" class="day17-tools" hidden><div id="day17-tools"></div></section>
       <section class="day17-chat"><h3>Вызов из приложения</h3><p>Агент сам выбирает инструмент и аргументы. Попробуйте запрос о завтраке или ужине — результат остаётся подтверждённым только после ответа собственного MCP-сервера.</p><div class="day17-examples"><button type="button" class="button button-secondary day17-example" data-prompt="Подбери доступные веганские продукты для завтрака дешевле 10 PLN за штуку.">Веганский завтрак</button><button type="button" class="button button-secondary day17-example" data-prompt="Что есть в наличии для макаронного ужина до 10 PLN за продукт?">Ужин с макаронами</button></div><label class="field-label" for="day17-message">Сообщение</label><textarea id="day17-message" rows="3">Подбери доступные веганские продукты для завтрака дешевле 10 PLN за штуку.</textarea><div class="actions"><button id="day17-send" type="button" class="button button-primary">Спросить агента</button></div></section>
       <section id="day17-result" class="day17-result" hidden><h3>Ответ с подтверждением</h3><pre id="day17-answer"></pre><h3>Вызов собственного MCP-инструмента</h3><div id="day17-calls"></div></section>
+    </section>
+
+    <section class="experiment day18-experiment" aria-labelledby="day18-title">
+      <div class="section-heading"><div><div class="eyebrow">Задание · День 18</div><h2 id="day18-title">Планировщик и фоновые задачи</h2></div><span id="day18-status" class="status-pill">Планировщик запускается…</span></div>
+      <p class="day18-intro">После старта приложения фоновый планировщик сам вызывает MCP-инструменты: <code>fetch_basket_snapshot</code> → <code>save_basket_snapshot</code> → <code>read_basket_history</code>. Он не обращается к JSON-файлу напрямую.</p>
+      <section class="day18-flow"><article><strong>1. Получить</strong><span>mock API возвращает снимок цен корзины</span></article><i>→</i><article><strong>2. Сохранить</strong><span>MCP-сервер добавляет снимок в JSON</span></article><i>→</i><article><strong>3. Прочитать и собрать</strong><span>отчёт строится по всей истории за 24 часа</span></article></section>
+      <p id="day18-notice" class="notice" role="status">Ожидание первого автоматического запуска… Для видео можно задать <code>DAY18_INTERVAL_SECONDS=5</code> до запуска приложения.</p>
+      <section class="day18-metrics" aria-label="Сводка планировщика"><article><span>Успешных запусков</span><strong id="day18-success">—</strong></article><article><span>Ошибок</span><strong id="day18-failed">—</strong></article><article><span>Наблюдений в отчёте</span><strong id="day18-count">—</strong></article><article><span>Последняя корзина</span><strong id="day18-latest">—</strong></article></section>
+      <section class="day18-report"><h3>Агрегированный отчёт за 24 часа</h3><div id="day18-report-values" class="day18-report-values"></div><p id="day18-last-run" class="notice"></p></section>
+      <section class="day18-history"><h3>Накопленные наблюдения</h3><p>Экран только читает состояние: новые записи создаёт исключительно фоновый планировщик через MCP.</p><div id="day18-observations"></div></section>
     </section>
 
     <footer>Локальный учебный интерфейс · API-ключ не передаётся в браузер</footer>

@@ -27,6 +27,11 @@ import day15.day15Routes
 import day16.day16Routes
 import day17.Day17CatalogMcpServer
 import day17.day17Routes
+import day18.Day18McpGateway
+import day18.Day18ObservationStore
+import day18.Day18PriceMonitorMcpServer
+import day18.Day18Scheduler
+import day18.day18Routes
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -70,8 +75,13 @@ fun main() {
     val day5RequestMutex = Mutex()
     val day5RunManager = Day5RunManager(day5, day5ResultStore, day5RequestMutex)
     val day17CatalogServer = Day17CatalogMcpServer()
+    val day18Store = Day18ObservationStore()
+    val day18MonitorServer = Day18PriceMonitorMcpServer(day18Store)
+    val day18Scheduler = Day18Scheduler(Day18McpGateway())
+    day18Scheduler.start()
     embeddedServer(Netty, host = HOST, port = PORT) {
         mcpStreamableHttp(path = "/api/day17/mcp") { day17CatalogServer.server }
+        mcpStreamableHttp(path = "/api/day18/mcp") { day18MonitorServer.server }
         routing {
             staticResources("/", "web")
             day5Routes(day5, day5ResultStore, day5RequestMutex, day5RunManager)
@@ -87,6 +97,7 @@ fun main() {
             day15Routes()
             day16Routes()
             day17Routes()
+            day18Routes(day18Scheduler, day18Store)
             get("/api/day4/config") {
                 val config = buildJsonObject {
                     put("model", Day4Config.model)
