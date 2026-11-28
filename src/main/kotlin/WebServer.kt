@@ -25,6 +25,8 @@ import day13.day13Routes
 import day14.day14Routes
 import day15.day15Routes
 import day16.day16Routes
+import day17.Day17CatalogMcpServer
+import day17.day17Routes
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -36,6 +38,7 @@ import io.ktor.server.netty.Netty
 import io.ktor.server.http.content.staticResources
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
+import io.modelcontextprotocol.kotlin.sdk.server.mcpStreamableHttp
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.encodeToString
@@ -66,7 +69,9 @@ fun main() {
     val day5ResultStore = Day5ResultStore()
     val day5RequestMutex = Mutex()
     val day5RunManager = Day5RunManager(day5, day5ResultStore, day5RequestMutex)
+    val day17CatalogServer = Day17CatalogMcpServer()
     embeddedServer(Netty, host = HOST, port = PORT) {
+        mcpStreamableHttp(path = "/api/day17/mcp") { day17CatalogServer.server }
         routing {
             staticResources("/", "web")
             day5Routes(day5, day5ResultStore, day5RequestMutex, day5RunManager)
@@ -81,6 +86,7 @@ fun main() {
             day14Routes()
             day15Routes()
             day16Routes()
+            day17Routes()
             get("/api/day4/config") {
                 val config = buildJsonObject {
                     put("model", Day4Config.model)

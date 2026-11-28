@@ -33,6 +33,8 @@
   <script src="/day15/day15.js?v=day15-1" defer></script>
   <link rel="stylesheet" href="/day16/day16.css?v=day16-1">
   <script src="/day16/day16.js?v=day16-1" defer></script>
+  <link rel="stylesheet" href="/day17/day17.css?v=day17-1">
+  <script src="/day17/day17.js?v=day17-1" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -646,6 +648,16 @@
       <section id="day16-tools-panel" class="day16-tools" hidden><h3>Доступные инструменты</h3><p>Префиксы <code>local_</code> и <code>mcp_memory__</code> дают модели однозначные имена; host по ним выбирает маршрут.</p><div id="day16-tools"></div></section>
       <section class="day16-chat"><h3>Смешанный запрос: локальный + MCP</h3><p>Пример просит модель вызвать локальный калькулятор и внешний memory-инструмент. Она не может объявить бюджет сохранённым, пока MCP не вернёт успешный результат.</p><div class="day16-examples"><button class="button button-secondary day16-example" data-prompt="Запомни, что недельный бюджет на продукты — 180 PLN, и посчитай, сколько останется после траты 47,50 PLN.">Бюджет + память</button><button class="button button-secondary day16-example" data-prompt="Посчитай 3 × 27 и запомни результат как факт для продуктовой корзины.">Калькулятор + память</button></div><label class="field-label" for="day16-message">Сообщение</label><textarea id="day16-message" rows="4">Запомни, что недельный бюджет на продукты — 180 PLN, и посчитай, сколько останется после траты 47,50 PLN.</textarea><div class="actions"><button id="day16-send" type="button" class="button button-primary">Спросить агента</button></div></section>
       <section id="day16-result" class="day16-result" hidden><h3>Подтверждённый ответ</h3><pre id="day16-answer"></pre><h3>Трасса вызовов host</h3><div id="day16-calls"></div><details class="day16-request"><summary>Тело первого запроса к модели</summary><pre id="day16-request"></pre></details></section>
+    </section>
+
+    <section class="experiment day17-experiment" aria-labelledby="day17-title">
+      <div class="section-heading"><div><div class="eyebrow">Задание · День 17</div><h2 id="day17-title">Первый собственный MCP-инструмент</h2></div><span id="day17-status" class="status-pill">Сервер готов</span></div>
+      <p class="day17-intro">Сервер <code>product-catalog</code> оборачивает mock-каталог продуктовой корзины. Он объявляет контракт <code>search_groceries(query, max_price_pln?)</code>; агент подключается к нему как обычный MCP-клиент через HTTP.</p>
+      <section class="day17-catalog"><div><h3>Контракт собственного сервера</h3><p>Нажмите, чтобы host установил MCP-соединение и получил описание инструмента через <code>tools/list</code>.</p></div><button id="day17-connect" type="button" class="button button-primary">Получить инструмент сервера</button></section>
+      <p id="day17-notice" class="notice" role="status">MCP-сервер уже опубликован приложением по адресу <code>/api/day17/mcp</code>, но модель не имеет к нему прямого доступа.</p>
+      <section id="day17-tools-panel" class="day17-tools" hidden><div id="day17-tools"></div></section>
+      <section class="day17-chat"><h3>Вызов из приложения</h3><p>Агент сам выбирает инструмент и аргументы. Попробуйте запрос о завтраке или ужине — результат остаётся подтверждённым только после ответа собственного MCP-сервера.</p><div class="day17-examples"><button type="button" class="button button-secondary day17-example" data-prompt="Подбери доступные веганские продукты для завтрака дешевле 10 PLN за штуку.">Веганский завтрак</button><button type="button" class="button button-secondary day17-example" data-prompt="Что есть в наличии для макаронного ужина до 10 PLN за продукт?">Ужин с макаронами</button></div><label class="field-label" for="day17-message">Сообщение</label><textarea id="day17-message" rows="3">Подбери доступные веганские продукты для завтрака дешевле 10 PLN за штуку.</textarea><div class="actions"><button id="day17-send" type="button" class="button button-primary">Спросить агента</button></div></section>
+      <section id="day17-result" class="day17-result" hidden><h3>Ответ с подтверждением</h3><pre id="day17-answer"></pre><h3>Вызов собственного MCP-инструмента</h3><div id="day17-calls"></div></section>
     </section>
 
     <footer>Локальный учебный интерфейс · API-ключ не передаётся в браузер</footer>
