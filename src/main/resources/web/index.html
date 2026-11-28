@@ -31,6 +31,8 @@
   <script src="/day14/day14.js?v=day14-1" defer></script>
   <link rel="stylesheet" href="/day15/day15.css?v=day15-1">
   <script src="/day15/day15.js?v=day15-1" defer></script>
+  <link rel="stylesheet" href="/day16/day16.css?v=day16-1">
+  <script src="/day16/day16.js?v=day16-1" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -634,6 +636,16 @@
       <section id="day15-ask-panel" class="day15-ask" hidden><h3>Спросить агента</h3><label class="field-label" for="day15-key">Факт</label><select id="day15-key"><option value="срок">Срок</option><option value="требование">Требование</option><option value="подход">Подход</option><option value="статус">Статус</option></select><div class="actions"><button id="day15-ask" type="button" class="button button-primary">Спросить актуальное значение</button></div><pre id="day15-answer"></pre><p id="day15-answer-info" class="notice"></p></section>
       <section id="day15-complete-panel" class="day15-complete" hidden><h3>Очистка после завершения</h3><p>Рабочая память очистится, а долговременные факты и журнал замен сохранятся.</p><div class="actions"><button id="day15-complete" type="button" class="button button-secondary">Завершить задачу и очистить рабочую память</button></div></section>
       <section id="day15-history-panel" class="day15-history" hidden><h3>Журнал замен</h3><div id="day15-history"></div><h3>История решений</h3><div id="day15-decisions"></div></section>
+    </section>
+
+    <section class="experiment day16-experiment" aria-labelledby="day16-title">
+      <div class="section-heading"><div><div class="eyebrow">Задание · День 16</div><h2 id="day16-title">Подключение MCP</h2></div><span id="day16-status" class="status-pill">Не подключено</span></div>
+      <p class="day16-intro">Host получает каталог инструментов от внешнего MCP memory-сервера, добавляет локальные инструменты Дня 6 и маршрутизирует каждый вызов. Модель предлагает действие; факт подтверждает только результат инструмента.</p>
+      <section class="day16-connect"><div><h3>Каталог host</h3><p>Внешний сервер: <code>@modelcontextprotocol/server-memory</code> · транспорт: MCP Streamable HTTP.</p></div><button id="day16-connect" type="button" class="button button-primary">Подключиться и получить инструменты</button></section>
+      <p id="day16-notice" class="notice" role="status">Подключение запускает внешний MCP-сервер и запрашивает <code>tools/list</code>.</p>
+      <section id="day16-tools-panel" class="day16-tools" hidden><h3>Доступные инструменты</h3><p>Префиксы <code>local_</code> и <code>mcp_memory__</code> дают модели однозначные имена; host по ним выбирает маршрут.</p><div id="day16-tools"></div></section>
+      <section class="day16-chat"><h3>Смешанный запрос: локальный + MCP</h3><p>Пример просит модель вызвать локальный калькулятор и внешний memory-инструмент. Она не может объявить бюджет сохранённым, пока MCP не вернёт успешный результат.</p><div class="day16-examples"><button class="button button-secondary day16-example" data-prompt="Запомни, что недельный бюджет на продукты — 180 PLN, и посчитай, сколько останется после траты 47,50 PLN.">Бюджет + память</button><button class="button button-secondary day16-example" data-prompt="Посчитай 3 × 27 и запомни результат как факт для продуктовой корзины.">Калькулятор + память</button></div><label class="field-label" for="day16-message">Сообщение</label><textarea id="day16-message" rows="4">Запомни, что недельный бюджет на продукты — 180 PLN, и посчитай, сколько останется после траты 47,50 PLN.</textarea><div class="actions"><button id="day16-send" type="button" class="button button-primary">Спросить агента</button></div></section>
+      <section id="day16-result" class="day16-result" hidden><h3>Подтверждённый ответ</h3><pre id="day16-answer"></pre><h3>Трасса вызовов host</h3><div id="day16-calls"></div><details class="day16-request"><summary>Тело первого запроса к модели</summary><pre id="day16-request"></pre></details></section>
     </section>
 
     <footer>Локальный учебный интерфейс · API-ключ не передаётся в браузер</footer>

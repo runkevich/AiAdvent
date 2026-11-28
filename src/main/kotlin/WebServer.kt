@@ -24,6 +24,7 @@ import day12.day12Routes
 import day13.day13Routes
 import day14.day14Routes
 import day15.day15Routes
+import day16.day16Routes
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -79,6 +80,7 @@ fun main() {
             day13Routes()
             day14Routes()
             day15Routes()
+            day16Routes()
             get("/api/day4/config") {
                 val config = buildJsonObject {
                     put("model", Day4Config.model)
