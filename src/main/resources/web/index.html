@@ -39,6 +39,8 @@
   <script src="/day18/day18.js?v=day18-1" defer></script>
   <link rel="stylesheet" href="/day19/day19.css?v=day19-1">
   <script src="/day19/day19.js?v=day19-1" defer></script>
+  <link rel="stylesheet" href="/day20/day20.css?v=day20-1">
+  <script src="/day20/day20.js?v=day20-1" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -681,6 +683,17 @@
       <label class="field-label" for="day19-query">Что купить</label><input id="day19-query" value="веганский завтрак"><div class="day19-actions"><button class="button button-primary day19-run" data-scenario="NORMAL">Запустить цепочку</button><button class="button button-secondary day19-run" data-scenario="SUMMARY_ERROR">Сломать второй шаг</button><button class="button button-secondary day19-run" data-scenario="EMPTY_SEARCH">Вернуть пустой поиск</button></div>
       <p id="day19-notice" class="notice" role="status">Варианты сбоя нужны, чтобы увидеть: host не выдумывает список и не вызывает следующий инструмент на пустых данных.</p>
       <section id="day19-result" class="day19-result" hidden><h3>Результат</h3><pre id="day19-answer"></pre><p id="day19-stopped" class="notice"></p><h3>Трасса цепочки</h3><div id="day19-steps"></div></section>
+    </section>
+
+    <section class="experiment day20-experiment" aria-labelledby="day20-title">
+      <div class="section-heading"><div><div class="eyebrow">Задание · День 20</div><h2 id="day20-title">Orchestration MCP</h2></div><span id="day20-status" class="status-pill">Подключите серверы</span></div>
+      <p class="day20-intro">Host собирает инструменты внешнего <code>memory</code>, собственного <code>product-catalog</code> и собственного <code>shopping-pipeline</code> в один каталог. Модель выбирает действия; host маршрутизирует их и подтверждает только ответы серверов.</p>
+      <section class="day20-controls"><label class="field-label" for="day20-unavailable">Проверка отказа</label><select id="day20-unavailable"><option value="">Все серверы доступны</option><option value="memory">Недоступен внешний memory</option><option value="catalog">Недоступен product-catalog</option><option value="pipeline">Недоступен shopping-pipeline</option></select><button id="day20-connect" type="button" class="button button-primary">Собрать каталог серверов</button></section>
+      <p id="day20-notice" class="notice" role="status">Каталог ещё не загружен.</p>
+      <section id="day20-servers-panel" class="day20-servers" hidden><h3>Соединения host</h3><div id="day20-servers"></div></section>
+      <section id="day20-tools-panel" class="day20-tools" hidden><h3>Единый каталог инструментов</h3><p>Префиксы <code>memory__</code>, <code>catalog__</code> и <code>pipeline__</code> предотвращают конфликт имён и определяют маршрут вызова.</p><div id="day20-tools"></div></section>
+      <section class="day20-chat"><h3>Длинный флоу между серверами</h3><p>Пример: каталог находит продукты, pipeline формирует и сохраняет список, memory запоминает подтверждённый итог.</p><div class="day20-examples"><button type="button" class="button button-secondary day20-example" data-prompt="Подбери доступные продукты для веганского завтрака, сформируй и сохрани список покупок, затем запомни итоговый список как факт.">Корзина → список → память</button></div><label class="field-label" for="day20-message">Сообщение</label><textarea id="day20-message" rows="4">Подбери доступные продукты для веганского завтрака, сформируй и сохрани список покупок, затем запомни итоговый список как факт.</textarea><div class="actions"><button id="day20-send" type="button" class="button button-primary">Запустить оркестрацию</button></div></section>
+      <section id="day20-result" class="day20-result" hidden><h3>Подтверждённый результат</h3><pre id="day20-answer"></pre><h3>Маршрутизация вызовов</h3><div id="day20-calls"></div><details class="day20-request"><summary>Первый запрос к модели</summary><pre id="day20-request"></pre></details></section>
     </section>
 
     <footer>Локальный учебный интерфейс · API-ключ не передаётся в браузер</footer>
