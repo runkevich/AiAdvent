@@ -1,0 +1,13 @@
+.day21-experiment { margin-top: 2rem; }
+.day21-intro { margin: -10px 0 18px; color: var(--muted); line-height: 1.6; }
+.day21-build, .day21-results { margin-top: 1rem; padding: 1rem; border: 1px solid var(--border, #d7d1c4); border-radius: 12px; background: rgba(255,255,255,.36); }
+.day21-build { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.day21-build p { margin: .35rem 0 0; color: var(--muted); }
+.day21-results h3 { margin-top: 0; }
+.day21-meta { margin: 0 0 .8rem; color: var(--muted); font-size: .9rem; }
+.day21-table-wrap { overflow-x: auto; }
+.day21-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.day21-table th, .day21-table td { padding: .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line, #ddd5c8); }
+.day21-table th { color: var(--green-dark, #315d43); white-space: nowrap; }
+.day21-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
+@media (max-width: 650px) { .day21-build { display: grid; } }

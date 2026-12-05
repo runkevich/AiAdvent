@@ -41,6 +41,8 @@
   <script src="/day19/day19.js?v=day19-1" defer></script>
   <link rel="stylesheet" href="/day20/day20.css?v=day20-1">
   <script src="/day20/day20.js?v=day20-1" defer></script>
+  <link rel="stylesheet" href="/day21/day21.css?v=day21-1">
+  <script src="/day21/day21.js?v=day21-1" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -694,6 +696,14 @@
       <section id="day20-tools-panel" class="day20-tools" hidden><h3>Единый каталог инструментов</h3><p>Префиксы <code>memory__</code>, <code>catalog__</code> и <code>pipeline__</code> предотвращают конфликт имён и определяют маршрут вызова.</p><div id="day20-tools"></div></section>
       <section class="day20-chat"><h3>Длинный флоу между серверами</h3><p>Пример: каталог находит продукты, pipeline формирует и сохраняет список, memory запоминает подтверждённый итог.</p><div class="day20-examples"><button type="button" class="button button-secondary day20-example" data-prompt="Подбери доступные продукты для веганского завтрака, сформируй и сохрани список покупок, затем запомни итоговый список как факт.">Корзина → список → память</button></div><label class="field-label" for="day20-message">Сообщение</label><textarea id="day20-message" rows="4">Подбери доступные продукты для веганского завтрака, сформируй и сохрани список покупок, затем запомни итоговый список как факт.</textarea><div class="actions"><button id="day20-send" type="button" class="button button-primary">Запустить оркестрацию</button></div></section>
       <section id="day20-result" class="day20-result" hidden><h3>Подтверждённый результат</h3><pre id="day20-answer"></pre><h3>Маршрутизация вызовов</h3><div id="day20-calls"></div><details class="day20-request"><summary>Первый запрос к модели</summary><pre id="day20-request"></pre></details></section>
+    </section>
+
+    <section class="experiment day21-experiment" aria-labelledby="day21-title">
+      <div class="section-heading"><div><div class="eyebrow">Задание · День 21</div><h2 id="day21-title">Индексация документов</h2></div><span id="day21-status" class="status-pill">Не построено</span></div>
+      <p class="day21-intro">Корпус фиксирован для честного сравнения: README и Kotlin-код Дней 15–20. Для каждого фрагмента сохраняются источник, файл, раздел, идентификатор чанка и эмбеддинг. SQLite содержит также FTS5-таблицу для гибридного поиска в Дне 23.</p>
+      <section class="day21-build"><div><strong>Две версии локального индекса</strong><p>Фиксированный размер с overlap и структурная нарезка по Markdown-заголовкам и Kotlin-декларациям.</p></div><button id="day21-build" type="button" class="button button-primary">Построить индексы</button></section>
+      <p id="day21-notice" class="notice" role="status">Построение обратится к API эмбеддингов и сохранит результаты только локально.</p>
+      <section id="day21-results" class="day21-results" hidden><h3>Сравнение нарезки</h3><p id="day21-corpus" class="day21-meta"></p><p id="day21-built-at" class="day21-meta"></p><div class="day21-table-wrap"><table class="day21-table"><thead><tr><th>Стратегия</th><th>Чанков</th><th>Размер, символы<br>средний (мин–макс)</th><th>Разрывы предложений</th><th>Разрывы функций</th><th>Разрывы списков / таблиц</th><th>Без контекста</th></tr></thead><tbody id="day21-comparison-body"></tbody></table></div></section>
     </section>
 
     <footer>Локальный учебный интерфейс · API-ключ не передаётся в браузер</footer>
