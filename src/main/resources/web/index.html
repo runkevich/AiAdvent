@@ -43,6 +43,8 @@
   <script src="/day20/day20.js?v=day20-1" defer></script>
   <link rel="stylesheet" href="/day21/day21.css?v=day21-1">
   <script src="/day21/day21.js?v=day21-1" defer></script>
+  <link rel="stylesheet" href="/day22/day22.css?v=day22-1">
+  <script src="/day22/day22.js?v=day22-1" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -704,6 +706,16 @@
       <section class="day21-build"><div><strong>Две версии локального индекса</strong><p>Фиксированный размер с overlap и структурная нарезка по Markdown-заголовкам и Kotlin-декларациям.</p></div><button id="day21-build" type="button" class="button button-primary">Построить индексы</button></section>
       <p id="day21-notice" class="notice" role="status">Построение обратится к API эмбеддингов и сохранит результаты только локально.</p>
       <section id="day21-results" class="day21-results" hidden><h3>Сравнение нарезки</h3><p id="day21-corpus" class="day21-meta"></p><p id="day21-built-at" class="day21-meta"></p><div class="day21-table-wrap"><table class="day21-table"><thead><tr><th>Стратегия</th><th>Чанков</th><th>Размер, символы<br>средний (мин–макс)</th><th>Разрывы предложений</th><th>Разрывы функций</th><th>Разрывы списков / таблиц</th><th>Без контекста</th></tr></thead><tbody id="day21-comparison-body"></tbody></table></div></section>
+    </section>
+
+    <section class="experiment day22-experiment" aria-labelledby="day22-title">
+      <div class="section-heading"><div><div class="eyebrow">Задание · День 22</div><h2 id="day22-title">Первый RAG-запрос</h2></div><span class="status-pill">Два режима ответа</span></div>
+      <p class="day22-intro">Один и тот же вопрос можно отправить модели без контекста или с четырьмя наиболее близкими чанками из локального индекса. Контрольный прогон сохраняет оба ответа и отдельно определяет промах поиска и промах генерации.</p>
+      <section class="day22-controls"><label class="field-label" for="day22-strategy">Индекс для поиска</label><select id="day22-strategy"><option value="structural" selected>Структурная нарезка</option><option value="fixed">Фиксированный размер</option></select><label class="field-label" for="day22-question">Вопрос</label><textarea id="day22-question" rows="3">Какой транспорт использует Day17McpCatalogGateway для соединения с MCP-сервером?</textarea><div class="actions"><button id="day22-without" type="button" class="button button-secondary">Спросить без RAG</button><button id="day22-with" type="button" class="button button-primary">Спросить с RAG</button></div></section>
+      <p id="day22-notice" class="notice" role="status">Для RAG сначала должны быть построены индексы Дня 21.</p>
+      <section id="day22-answer-panel" class="day22-answer" hidden><h3 id="day22-answer-label">Ответ</h3><pre id="day22-answer"></pre></section>
+      <section id="day22-chunks-panel" class="day22-chunks" hidden><h3>Чанки в контексте</h3><div id="day22-chunks"></div></section>
+      <section class="day22-evaluation"><h3>10 контрольных вопросов</h3><p>Прогон сравнит ответ без RAG и с RAG. Он выполняет 20 генераций и 10 поисков, поэтому запускается только по кнопке.</p><div class="actions"><button id="day22-evaluate" type="button" class="button button-primary">Запустить контрольный прогон</button></div><section id="day22-evaluation" hidden><div class="day22-metrics"><article><span>Верных с RAG</span><strong id="day22-rag-correct">—</strong></article><article><span>Не найден нужный чанк</span><strong id="day22-search-misses">—</strong></article><article><span>Нашли, но неверно ответили</span><strong id="day22-generation-misses">—</strong></article></div><div class="day22-table-wrap"><table class="day22-table"><thead><tr><th>Вопрос</th><th>Ожидание</th><th>Документ</th><th>Чанк найден</th><th>Без RAG</th><th>С RAG</th><th>Итог</th></tr></thead><tbody id="day22-evaluation-body"></tbody></table></div></section></section>
     </section>
 
     <footer>Локальный учебный интерфейс · API-ключ не передаётся в браузер</footer>
