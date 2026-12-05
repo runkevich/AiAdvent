@@ -47,6 +47,8 @@
   <script src="/day22/day22.js?v=day22-1" defer></script>
   <link rel="stylesheet" href="/day23/day23.css?v=day23-1">
   <script src="/day23/day23.js?v=day23-1" defer></script>
+  <link rel="stylesheet" href="/day24/day24.css?v=day24-1">
+  <script src="/day24/day24.js?v=day24-1" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -727,6 +729,15 @@
       <p id="day23-notice" class="notice" role="status">Для поиска используются оба индекса Дня 21. Query rewrite обращается к модели только при выбранном режиме.</p>
       <section id="day23-search-result" class="day23-search-result" hidden><h3>Выдача</h3><div class="day23-query-meta"><article><span>Исходный вопрос</span><strong id="day23-original-query"></strong></article><article><span>Запрос в поиск</span><strong id="day23-used-query"></strong></article><article><span>Кандидаты</span><strong id="day23-candidate-count"></strong></article></div><div id="day23-matches" class="day23-matches"></div></section>
       <section class="day23-evaluation"><h3>Сравнение на 10 контрольных вопросах</h3><p>Запуск проверит вектор, порог, hybrid и rewrite для fixed и structural индексов. Для каждого режима считаются попадания нужного чанка и лишние чанки в контексте.</p><div class="actions"><button id="day23-evaluate" type="button" class="button button-primary">Сравнить оба индекса</button></div><div id="day23-evaluation" hidden><div class="day23-table-wrap"><table class="day23-table"><thead><tr><th>Индекс</th><th>Стратегия</th><th>Нужный чанк в выдаче</th><th>Мусорных чанков</th></tr></thead><tbody id="day23-evaluation-body"></tbody></table></div></div></section>
+    </section>
+
+    <section class="experiment day24-experiment" aria-labelledby="day24-title">
+      <div class="section-heading"><div><div class="eyebrow">Задание · День 24</div><h2 id="day24-title">Цитаты, источники и анти-галлюцинации</h2></div><span class="status-pill">Проверяемые ответы</span></div>
+      <p class="day24-intro">Перед генерацией применяется порог релевантности. Модель обязана вернуть JSON с цитатами, а host принимает цитату только если её точный текст действительно находится в указанном найденном чанке.</p>
+      <section class="day24-controls"><label class="field-label" for="day24-strategy">Индекс</label><select id="day24-strategy"><option value="structural" selected>Структурная нарезка</option><option value="fixed">Фиксированный размер</option></select><label class="field-label" for="day24-threshold">Порог similarity</label><input id="day24-threshold" type="number" min="-1" max="1" step="0.01" value="0.35"><label class="field-label day24-question" for="day24-question">Вопрос</label><textarea id="day24-question" rows="3">Как называется транспорт, который использует Day17McpCatalogGateway для соединения с MCP-сервером?</textarea><div class="actions"><button id="day24-ask" type="button" class="button button-primary">Спросить с проверкой цитат</button></div></section>
+      <p id="day24-notice" class="notice" role="status">Если поиск не пройдёт порог или цитата не найдётся дословно, ассистент обязан ответить «не знаю» и попросить уточнение.</p>
+      <section id="day24-answer-result" class="day24-answer-result" hidden><h3 id="day24-answer-state">Ответ</h3><div class="day24-meta"><article><span>Максимальная relevance</span><strong id="day24-relevance">—</strong></article></div><pre id="day24-answer" class="day24-answer"></pre><section class="day24-sources"><h4>Источники</h4><ul id="day24-sources"></ul></section><section><h4>Цитаты</h4><div id="day24-citations" class="day24-citations"></div></section></section>
+      <section class="day24-evaluation"><h3>Проверка доказательств и вопросов-ловушек</h3><p>Прогон задаёт 10 контрольных вопросов и 5 похожих вопросов без ответа в базе. Он измеряет наличие источников/цитат, смысловую поддержку и долю отказов вместо выдуманных ответов.</p><div class="actions"><button id="day24-evaluate" type="button" class="button button-primary">Запустить проверку</button></div><section id="day24-evaluation" hidden><div class="day24-metrics"><article><span>Контрольные с источниками</span><strong id="day24-sources-score">—</strong></article><article><span>Контрольные с цитатами</span><strong id="day24-citations-score">—</strong></article><article><span>Смысл подтверждён</span><strong id="day24-support-score">—</strong></article><article><span>Цитат не найдено дословно</span><strong id="day24-invalid-score">—</strong></article><article><span>Ловушки: «не знаю»</span><strong id="day24-traps-score">—</strong></article><article><span>Ловушки: сочинил</span><strong id="day24-hallucinations-score">—</strong></article></div><div class="day24-table-wrap"><table class="day24-table"><thead><tr><th>Вопрос-ловушка</th><th>Ответ</th><th>Итог</th></tr></thead><tbody id="day24-trap-body"></tbody></table></div></section></section>
     </section>
 
     <footer>Локальный учебный интерфейс · API-ключ не передаётся в браузер</footer>
