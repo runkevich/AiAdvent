@@ -45,6 +45,8 @@
   <script src="/day21/day21.js?v=day21-1" defer></script>
   <link rel="stylesheet" href="/day22/day22.css?v=day22-1">
   <script src="/day22/day22.js?v=day22-1" defer></script>
+  <link rel="stylesheet" href="/day23/day23.css?v=day23-1">
+  <script src="/day23/day23.js?v=day23-1" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -716,6 +718,15 @@
       <section id="day22-answer-panel" class="day22-answer" hidden><h3 id="day22-answer-label">Ответ</h3><pre id="day22-answer"></pre></section>
       <section id="day22-chunks-panel" class="day22-chunks" hidden><h3>Чанки в контексте</h3><div id="day22-chunks"></div></section>
       <section class="day22-evaluation"><h3>10 контрольных вопросов</h3><p>Прогон сравнит ответ без RAG и с RAG. Он выполняет 20 генераций и 10 поисков, поэтому запускается только по кнопке.</p><div class="actions"><button id="day22-evaluate" type="button" class="button button-primary">Запустить контрольный прогон</button></div><section id="day22-evaluation" hidden><div class="day22-metrics"><article><span>Верных с RAG</span><strong id="day22-rag-correct">—</strong></article><article><span>Не найден нужный чанк</span><strong id="day22-search-misses">—</strong></article><article><span>Нашли, но неверно ответили</span><strong id="day22-generation-misses">—</strong></article></div><div class="day22-table-wrap"><table class="day22-table"><thead><tr><th>Вопрос</th><th>Ожидание</th><th>Документ</th><th>Чанк найден</th><th>Без RAG</th><th>С RAG</th><th>Итог</th></tr></thead><tbody id="day22-evaluation-body"></tbody></table></div></section></section>
+    </section>
+
+    <section class="experiment day23-experiment" aria-labelledby="day23-title">
+      <div class="section-heading"><div><div class="eyebrow">Задание · День 23</div><h2 id="day23-title">Реранкинг и фильтрация</h2></div><span class="status-pill">Hybrid retrieval</span></div>
+      <p class="day23-intro">Векторный поиск дополняется порогом similarity, FTS5-лексическим поиском и переписыванием запроса. Hybrid использует Reciprocal Rank Fusion, поэтому точное имя функции или версии может поднять чанк даже при слабой семантической близости.</p>
+      <section class="day23-controls"><label class="field-label" for="day23-strategy">Индекс</label><select id="day23-strategy"><option value="structural" selected>Структурная нарезка</option><option value="fixed">Фиксированный размер</option></select><label class="field-label" for="day23-mode">Стратегия поиска</label><select id="day23-mode"><option value="vector">Только вектор</option><option value="filtered">Вектор + порог</option><option value="hybrid">Вектор + лексический</option><option value="rewritten">Query rewrite + вектор</option></select><label class="field-label" for="day23-threshold">Порог similarity</label><input id="day23-threshold" type="number" min="-1" max="1" step="0.01" value="0.35"><label class="field-label" for="day23-candidate-k">Top-K до фильтра</label><input id="day23-candidate-k" type="number" min="1" max="20" value="8"><label class="field-label" for="day23-result-k">Top-K после фильтра</label><input id="day23-result-k" type="number" min="1" max="20" value="4"><label class="field-label day23-question" for="day23-question">Вопрос с точным именем</label><textarea id="day23-question" rows="3">Какой точный текст ошибки выдаёт Day20Agent, достигнув лимита вызовов инструментов?</textarea><div class="actions"><button id="day23-search" type="button" class="button button-primary">Найти чанки</button></div></section>
+      <p id="day23-notice" class="notice" role="status">Для поиска используются оба индекса Дня 21. Query rewrite обращается к модели только при выбранном режиме.</p>
+      <section id="day23-search-result" class="day23-search-result" hidden><h3>Выдача</h3><div class="day23-query-meta"><article><span>Исходный вопрос</span><strong id="day23-original-query"></strong></article><article><span>Запрос в поиск</span><strong id="day23-used-query"></strong></article><article><span>Кандидаты</span><strong id="day23-candidate-count"></strong></article></div><div id="day23-matches" class="day23-matches"></div></section>
+      <section class="day23-evaluation"><h3>Сравнение на 10 контрольных вопросах</h3><p>Запуск проверит вектор, порог, hybrid и rewrite для fixed и structural индексов. Для каждого режима считаются попадания нужного чанка и лишние чанки в контексте.</p><div class="actions"><button id="day23-evaluate" type="button" class="button button-primary">Сравнить оба индекса</button></div><div id="day23-evaluation" hidden><div class="day23-table-wrap"><table class="day23-table"><thead><tr><th>Индекс</th><th>Стратегия</th><th>Нужный чанк в выдаче</th><th>Мусорных чанков</th></tr></thead><tbody id="day23-evaluation-body"></tbody></table></div></div></section>
     </section>
 
     <footer>Локальный учебный интерфейс · API-ключ не передаётся в браузер</footer>
