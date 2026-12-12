@@ -56,6 +56,13 @@ tasks.register<JavaExec>("runWeb") {
     mainClass.set("WebServerKt")
 }
 
+tasks.register<JavaExec>("runTelegramBot") {
+    group = "application"
+    description = "Starts the Day 27 Telegram bot backed by local Ollama."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("day27.Day27TelegramBotKt")
+}
+
 tasks.test {
     useJUnitPlatform()
 }
