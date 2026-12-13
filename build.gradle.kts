@@ -71,6 +71,29 @@ tasks.register<JavaExec>("runDay28Evaluation") {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
 
+tasks.register<JavaExec>("runDay30") {
+    group = "application"
+    description = "Runs the Day 30 hybrid local/cloud router or its proxy server."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("day30.Day30HybridKt")
+}
+
+tasks.register<JavaExec>("runDay30Evaluation") {
+    group = "application"
+    description = "Runs the Day 30 20-request hybrid routing evaluation."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("day30.Day30HybridKt")
+    args("--evaluate")
+}
+
+tasks.register<JavaExec>("runDay30Proxy") {
+    group = "application"
+    description = "Starts the Day 30 local proxy that keeps the cloud key server-side."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("day30.Day30HybridKt")
+    args("--server")
+}
+
 tasks.test {
     useJUnitPlatform()
 }
