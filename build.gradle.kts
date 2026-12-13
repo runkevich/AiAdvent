@@ -63,6 +63,14 @@ tasks.register<JavaExec>("runTelegramBot") {
     mainClass.set("day27.Day27TelegramBotKt")
 }
 
+tasks.register<JavaExec>("runDay28Evaluation") {
+    group = "application"
+    description = "Runs the Day 28 fully local RAG evaluation against Ollama."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("day28.Day28LocalRagKt")
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+}
+
 tasks.test {
     useJUnitPlatform()
 }
