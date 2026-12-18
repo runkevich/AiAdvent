@@ -41,6 +41,7 @@ import day22.day22Routes
 import day23.day23Routes
 import day24.day24Routes
 import day25.day25Routes
+import tripmate.tripMateRoutes
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -67,7 +68,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-private const val HOST = "127.0.0.1"
+private val HOST = System.getenv("HOST")?.takeIf { it.isNotBlank() } ?: "127.0.0.1"
 private val PORT = System.getenv("PORT")?.toIntOrNull()?.takeIf { it in 1024..65535 } ?: 8080
 
 fun main() {
@@ -115,6 +116,7 @@ fun main() {
             day23Routes()
             day24Routes()
             day25Routes()
+            tripMateRoutes()
             get("/api/day4/config") {
                 val config = buildJsonObject {
                     put("model", Day4Config.model)

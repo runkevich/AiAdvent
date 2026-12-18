@@ -7,3 +7,6 @@ build/
 results/
 .env
 data/
+node_modules/
+dist/
+.expo/

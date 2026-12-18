@@ -33,6 +33,7 @@
 - **День 28 — локальный RAG.** FTS5 retrieval из индекса Дня 21, локальная генерация Ollama, точные цитаты, JSON-валидация с ретраями, контрольные вопросы и ловушки.
 - **День 29 — оптимизация локальной LLM.** Повторяемый локальный benchmark сравнивает Q4/Q8, размеры модели, контекст и prompt-шаблоны по качеству, RAM, TTFT и токенам/с.
 - **День 30 — гибридный маршрутизатор.** Ollama пробуется первой, проверка качества решает о fallback в облако, приватные запросы и офлайн-режим остаются локальными, а API-ключ хранится только в proxy-процессе.
+- **День 31 — TripMate.** Продуктовый вертикальный срез: Ktor API, web-клиент, Expo-мобильное приложение, общий TypeScript-клиент, маршрут поездки и AI-помощник с контекстом городского путеводителя.
 - **Консольный чат.** Отправка одного вопроса модели и вывод ответа в терминал.
 
 Веб-интерфейс и сервер написаны на Kotlin с Ktor. Запросы к OpenAI выполняются через API; результаты экспериментов можно просматривать в интерфейсе.
@@ -204,6 +205,40 @@ DAY30_OFFLINE=true DAY30_PROXY_PORT=8091 ./gradlew runDay30Proxy
 
 Для воспроизведения отказа Ollama используется только тестовый флаг: `DAY30_INJECT_LOCAL_FAILURE=true`. В этом режиме первый запрос должен перейти в облако, остальные продолжить локально.
 
+### День 31: TripMate
+
+TripMate — первый продуктовый сервис проекта. Он создаёт поездку, формирует стартовый маршрут по каталогу Праги и отвечает на вопросы пользователя по текущей поездке. Контекст ответа включает маршрут, найденные места и короткие фрагменты путеводителя. При недоступном OpenAI запрос получает безопасный offline fallback, поэтому локальный smoke-тест не требует ключа.
+
+Запустить Ktor API и встроенный web-клиент:
+
+```bash
+HOST=127.0.0.1 PORT=8080 ./gradlew runWeb
+```
+
+Откройте [http://127.0.0.1:8080/tripmate/](http://127.0.0.1:8080/tripmate/). API доступен через `/api/tripmate/health`, `/api/tripmate/trips` и `/api/tripmate/trips/{id}/chat`.
+
+Для запуска отдельного Vite-клиента и мобильного Expo-клиента установите Node-зависимости из корня монорепы:
+
+```bash
+npm install
+npm run web:dev
+npm run mobile:start
+```
+
+Мобильному приложению нужен адрес backend, например для устройства в локальной сети:
+
+```bash
+EXPO_PUBLIC_API_URL=http://192.168.1.10:8080 npm run mobile:start
+```
+
+Smoke-тест сквозного сценария:
+
+```bash
+TRIPMATE_BASE_URL=http://127.0.0.1:8080 sh scripts/tripmate_smoke.sh
+```
+
+Для VPS подготовлены `Dockerfile`, `deploy/docker-compose.yml`, Caddy и GitHub Actions. На сервере секреты лежат только в `deploy/.env`; push в `main` запускает `deploy/deploy.sh` через SSH.
+
 ## Структура
 
 - `src/main/kotlin/day2` – эксперименты с форматированием промптов
@@ -223,6 +258,12 @@ DAY30_OFFLINE=true DAY30_PROXY_PORT=8091 ./gradlew runDay30Proxy
 - `src/main/kotlin/day21` – загрузка корпуса, chunking, эмбеддинги и SQLite-индексы
 - `src/main/kotlin/day22` – RAG-поиск, контрольный набор и оценка ответов
 - `src/main/kotlin/day23` – hybrid retrieval, фильтрация, query rewrite и сравнение выдач
+- `src/main/kotlin/tripmate` – API, каталог, AI-планирование и offline fallback TripMate
+- `apps/web` – отдельный web-клиент TripMate
+- `apps/mobile` – Expo-мобильное приложение TripMate
+- `packages/contracts` – общие TypeScript-контракты
+- `packages/api-client` – общий клиент API для web и mobile
+- `deploy` – Docker Compose, Caddy и автоматический деплой
 - `src/main/kotlin/day24` – проверка цитат, источники, анти-галлюцинации и вопросы-ловушки
 - `src/main/kotlin/day25` – чат с RAG, история диалога, память цели и восстановление вопросов
 - `src/main/resources/web` – веб-интерфейс
