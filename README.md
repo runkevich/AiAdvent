@@ -34,6 +34,7 @@
 - **День 29 — оптимизация локальной LLM.** Повторяемый локальный benchmark сравнивает Q4/Q8, размеры модели, контекст и prompt-шаблоны по качеству, RAM, TTFT и токенам/с.
 - **День 30 — гибридный маршрутизатор.** Ollama пробуется первой, проверка качества решает о fallback в облако, приватные запросы и офлайн-режим остаются локальными, а API-ключ хранится только в proxy-процессе.
 - **День 31 — TripMate.** Продуктовый вертикальный срез: Ktor API, web-клиент, Expo-мобильное приложение, общий TypeScript-клиент, маршрут поездки и AI-помощник с контекстом городского путеводителя.
+- **День 32 — агент TripMate.** Модель выбирает инструменты поиска, фильтрации и расчёта бюджета; изменения маршрута останавливаются до подтверждения пользователя и затем выполняются backend-ом.
 - **Консольный чат.** Отправка одного вопроса модели и вывод ответа в терминал.
 
 Веб-интерфейс и сервер написаны на Kotlin с Ktor. Запросы к OpenAI выполняются через API; результаты экспериментов можно просматривать в интерфейсе.
@@ -239,6 +240,19 @@ TRIPMATE_BASE_URL=http://127.0.0.1:8080 sh scripts/tripmate_smoke.sh
 
 Для VPS подготовлены `Dockerfile`, `deploy/docker-compose.yml`, Caddy и GitHub Actions. На сервере секреты лежат только в `deploy/.env`; push в `main` запускает `deploy/deploy.sh` через SSH.
 
+### День 32: агент внутри TripMate
+
+TripMate получил агентский endpoint `/api/tripmate/trips/{id}/assistant`. Модель может вызвать `search_places`, `filter_places`, `calculate_budget`, `get_trip_summary`, `create_itinerary` и `update_itinerary`. Read-инструменты выполняются сразу; write-инструменты возвращают `pendingAction` и `confirmationId`. Изменение сохраняется только после POST на `/api/tripmate/confirm`.
+
+Встроенный web-клиент и mobile-клиент используют этот endpoint и показывают пользователю вызванные инструменты и кнопку подтверждения. Для воспроизводимого локального сценария без внешней модели запустите backend так:
+
+```bash
+TRIPMATE_AGENT_OFFLINE=true HOST=127.0.0.1 PORT=8080 ./gradlew runWeb
+TRIPMATE_BASE_URL=http://127.0.0.1:8080 sh scripts/tripmate_agent_smoke.sh
+```
+
+В обычном режиме агент использует `TRIPMATE_AGENT_MODEL` или модель `gpt-4.1`; ключ остаётся на backend и никогда не передаётся клиенту.
+
 ## Структура
 
 - `src/main/kotlin/day2` – эксперименты с форматированием промптов
@@ -259,6 +273,7 @@ TRIPMATE_BASE_URL=http://127.0.0.1:8080 sh scripts/tripmate_smoke.sh
 - `src/main/kotlin/day22` – RAG-поиск, контрольный набор и оценка ответов
 - `src/main/kotlin/day23` – hybrid retrieval, фильтрация, query rewrite и сравнение выдач
 - `src/main/kotlin/tripmate` – API, каталог, AI-планирование и offline fallback TripMate
+- `src/main/kotlin/tripmate/TripMateAgent.kt` – цикл Responses API, инструменты и подтверждение write-операций
 - `apps/web` – отдельный web-клиент TripMate
 - `apps/mobile` – Expo-мобильное приложение TripMate
 - `packages/contracts` – общие TypeScript-контракты
